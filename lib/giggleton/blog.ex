@@ -35,25 +35,28 @@ defmodule Giggleton.Blog do
 
   @tags @posts |> Enum.flat_map(& &1.tags) |> Enum.uniq() |> Enum.sort()
 
+  # Every function below reads the posts through all_posts/0, so the posts, chart SVGs and all, are
+  # written into the module once. Each use of @posts in a function body would embed another copy,
+  # and with a few megabytes of charts that multiplies the memory compiling this module takes.
   @doc "Every post, newest first."
   @spec all_posts() :: [Post.t()]
   def all_posts, do: @posts
 
   @doc "The newest `count` posts."
-  def recent_posts(count), do: Enum.take(@posts, count)
+  def recent_posts(count), do: Enum.take(all_posts(), count)
 
   @doc "Every tag used by any post, in alphabetical order."
   def all_tags, do: @tags
 
   @doc "The post with this slug. Raises `Giggleton.Blog.NotFoundError` if there is none."
   def get_post!(slug) do
-    Enum.find(@posts, &(&1.slug == slug)) ||
+    Enum.find(all_posts(), &(&1.slug == slug)) ||
       raise NotFoundError, "no post with slug #{inspect(slug)}"
   end
 
   @doc "Posts carrying `tag`, newest first. Raises `Giggleton.Blog.NotFoundError` for an unused tag."
   def posts_tagged!(tag) do
-    case Enum.filter(@posts, &(tag in &1.tags)) do
+    case Enum.filter(all_posts(), &(tag in &1.tags)) do
       [] -> raise NotFoundError, "no posts tagged #{inspect(tag)}"
       posts -> posts
     end
@@ -61,13 +64,14 @@ defmodule Giggleton.Blog do
 
   @doc "Posts about the resident with this id, newest first; none is an empty list."
   @spec posts_about(atom()) :: [Post.t()]
-  def posts_about(resident), do: Enum.filter(@posts, &(resident in &1.residents))
+  def posts_about(resident), do: Enum.filter(all_posts(), &(resident in &1.residents))
 
   @doc "The posts either side of `post`, as `{older, newer}`; either may be nil."
   def neighbours(%Post{entry: entry}) do
-    index = length(@posts) - entry
-    older = Enum.at(@posts, index + 1)
-    newer = if index > 0, do: Enum.at(@posts, index - 1)
+    posts = all_posts()
+    index = length(posts) - entry
+    older = Enum.at(posts, index + 1)
+    newer = if index > 0, do: Enum.at(posts, index - 1)
     {older, newer}
   end
 end
