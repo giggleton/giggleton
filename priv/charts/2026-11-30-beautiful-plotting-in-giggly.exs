@@ -1,4 +1,4 @@
-alias Giggly.Plot
+alias Giggly.{Figure, Plot}
 
 # Cédric Scherer's "A ggplot2 Tutorial for Beautiful Plotting in R", redrawn in Giggly, plot for
 # plot where Giggly can draw it. The data is his Chicago subset of the National Morbidity and
@@ -326,6 +326,36 @@ charts =
       |> draw_at.(height: 280)
   })
 
+## Combining plots
+
+# The tutorial's p1 and p2, put together with patchwork, cowplot and gridExtra; Giggly.Figure
+# draws the same arrangements.
+p1 =
+  chic
+  |> Plot.new(%{x: :date, y: :temp, color: :season})
+  |> bw.()
+  |> Plot.geom_point()
+  |> Plot.geom_rug()
+  |> Plot.labs(x: "Year", y: "Temperature (°F)")
+
+p2 =
+  chic
+  |> Plot.new(%{x: :date, y: :o3})
+  |> bw.()
+  |> Plot.geom_line(color: "#BEBEBE")
+  |> Plot.geom_point(color: "#EE7600")
+  |> Plot.labs(x: "Year", y: "Ozone")
+
+charts =
+  Map.merge(charts, %{
+    "figure-row" => [p1, p2] |> Figure.arrange() |> draw_at.(height: 280),
+    "figure-column" => [p1, p2] |> Figure.arrange(columns: 1) |> draw_at.(height: 520),
+    "figure-areas" =>
+      [g: green.(), p2: p2, p1: p1]
+      |> Figure.arrange(areas: [[:g, :p2], [:p1, :p1]])
+      |> draw_at.(height: 520)
+  })
+
 ## Colors
 
 seasonal = fn -> season_plot.(chic) |> Plot.labs(color: :none) end
@@ -361,10 +391,15 @@ charts =
       |> Plot.scale_color_gradient2(midpoint: mid, low: "#dd8a0b", mid: "#EBEBEB", high: "#32a676")
       |> draw.(),
     "viridis" =>
-      by_temp.()
-      |> Plot.scale_color_viridis_c(option: :inferno)
-      |> Plot.labs(title: "'inferno'")
-      |> draw.(),
+      [viridis: "'viridis' (default)", inferno: "'inferno'", plasma: "'plasma'", cividis: "'cividis'"]
+      |> Enum.map(fn {option, title} ->
+        by_temp.()
+        |> Plot.scale_color_viridis_c(option: option)
+        |> Plot.labs(title: title)
+        |> Plot.theme(legend_position: :bottom, legend_title_position: :top)
+      end)
+      |> Figure.arrange(columns: 2)
+      |> draw_at.(height: 560),
     # colorspace's lighten() and desaturate() take shares; Scales' lighter/2 and saturate/2 move
     # HSL's 0-to-100 lightness and saturation, so these amounts only come near the tutorial's.
     "after-scale" =>
