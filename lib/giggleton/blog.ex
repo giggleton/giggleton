@@ -20,8 +20,10 @@ defmodule Giggleton.Blog do
     @external_resource chart
   end
 
+  # Dates as day counts: a tuple holding a Date struct compares it as a map, day before month,
+  # which put 1 December before every November post.
   @posts @posts
-         |> Enum.sort_by(&{&1.date, &1.slug}, :asc)
+         |> Enum.sort_by(&{Date.to_gregorian_days(&1.date), &1.slug}, :asc)
          |> Enum.with_index(1)
          |> Enum.map(fn {post, entry} -> %{post | entry: entry} end)
          |> Enum.reverse()
