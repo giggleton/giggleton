@@ -59,12 +59,11 @@ defmodule Giggleton.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.2.0"},
       {:bandit, "~> 1.5"},
-      {:nimble_publisher, "~> 1.1"},
-      # Parses posts in place of Earmark, which is retired; see Giggleton.Markdown.
-      {:mdex, "~> 0.14"},
+      {:nimble_publisher, "~> 2.2"},
+      # Parses posts with the extensions they use, such as footnotes; see Giggleton.Markdown.
+      {:mdex, "~> 0.15"},
       {:makeup_elixir, ">= 0.0.0"},
-      # Overridden because gig_ridges 0.1.0 asks for Giggly ~> 0.2.0; its tests pass on 0.4.0.
-      {:giggly, "~> 0.4.0", override: true},
+      {:giggly, "~> 0.4.0"},
       # ggplot2's example datasets, which Giggly 0.2 moved to a package of their own.
       {:gig_datasets, "~> 0.2.0"},
       # Optional in Giggly; listed so charts can measure and draw text in the fonts Pica holds.
@@ -72,7 +71,7 @@ defmodule Giggleton.MixProject do
       # Optional in Giggly; listed so maps can be drawn in projections other than longitude and latitude.
       {:loxo, "~> 0.1"},
       # Ridgeline plots for Giggly, after R's ggridges.
-      {:gig_ridges, "~> 0.1.0"}
+      {:gig_ridges, "~> 0.1.1"}
     ]
   end
 

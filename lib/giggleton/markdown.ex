@@ -1,10 +1,11 @@
 defmodule Giggleton.Markdown do
   @moduledoc """
-  The HTML converter NimblePublisher calls for every post, in place of Earmark.
+  The HTML converter NimblePublisher calls for every post, page and resident.
 
-  Earmark is retired and carries a stored-XSS advisory, so posts are parsed by MDEx. Raw HTML
-  is allowed because the author is the only writer: a post can hold a `<figure>` or a demo
-  marker. Elixir code blocks are then highlighted at compile time by makeup.
+  Posts are parsed by MDEx with the extensions they use, footnotes and heading ids among them,
+  which NimblePublisher's own converter leaves off. Raw HTML is allowed because the author is
+  the only writer: a post can hold a `<figure>` or a demo marker. Elixir code blocks are then
+  highlighted at compile time by makeup.
 
       iex> Giggleton.Markdown.convert("post.md", "Hello *village*", %{}, [])
       "<p>Hello <em>village</em></p>"
