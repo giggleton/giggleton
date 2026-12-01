@@ -49,7 +49,20 @@ defmodule Mix.Tasks.Charts do
     Enum.each(scripts, &draw/1)
   end
 
+  # Pica keeps registered fonts for the whole VM, so the fonts a script registers are forgotten
+  # once it is done: every script draws with only the fonts it registers itself, whether it runs
+  # alone or after others under --force.
   defp draw(script) do
+    families = Pica.families()
+
+    try do
+      write_charts(script)
+    after
+      for family <- Pica.families() -- families, do: Pica.unregister(family)
+    end
+  end
+
+  defp write_charts(script) do
     dir = Path.join(@output, Path.basename(script, ".exs"))
 
     case Code.eval_file(script) do
