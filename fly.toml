@@ -2,7 +2,7 @@
 # `fly apps create giggleton --org personal`. GitHub Actions deploys it on every push to main;
 # see .github/workflows/deploy.yml.
 app = "giggleton"
-primary_region = "ord"
+primary_region = "iad"
 kill_signal = "SIGTERM"
 
 [build]
