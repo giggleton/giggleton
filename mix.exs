@@ -63,7 +63,7 @@ defmodule Giggleton.MixProject do
       # Parses posts with the extensions they use, such as footnotes; see Giggleton.Markdown.
       {:mdex, "~> 0.15"},
       {:makeup_elixir, ">= 0.0.0"},
-      {:giggly, "~> 0.4.0"},
+      {:giggly, "~> 0.5.0"},
       # ggplot2's example datasets, which Giggly 0.2 moved to a package of their own.
       {:gig_datasets, "~> 0.2.0"},
       # Optional in Giggly; listed so charts can measure and draw text in the fonts Pica holds.
@@ -71,7 +71,9 @@ defmodule Giggleton.MixProject do
       # Optional in Giggly; listed so maps can be drawn in projections other than longitude and latitude.
       {:loxo, "~> 0.1"},
       # Ridgeline plots for Giggly, after R's ggridges.
-      {:gig_ridges, "~> 0.1.1"}
+      {:gig_ridges, "~> 0.1.1"},
+      # Labels that push apart, after R's ggrepel.
+      {:gig_repel, "~> 0.1.1"}
     ]
   end
 
