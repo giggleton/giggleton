@@ -21,6 +21,13 @@ defmodule Giggleton.Neighbors do
       docs: "https://hexdocs.pm/gig_repel"
     },
     %{
+      id: "gig_sketch",
+      description:
+        "Plots that look hand-drawn: wobbly bars and lines, hatched fills, and paper to put them " <>
+          "on. ggsketch's geoms and themes, for Giggly.",
+      docs: "https://hexdocs.pm/gig_sketch"
+    },
+    %{
       id: "gig_typst",
       description:
         "Typst text and maths as labels: titles, axes, legends, annotations and facet strips, " <>
