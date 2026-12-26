@@ -14,6 +14,13 @@ defmodule Giggleton.Neighbors do
       docs: "https://hexdocs.pm/gig_ridges"
     },
     %{
+      id: "gig_repel",
+      description:
+        "Labels that push off each other and off the points, so you can read them. ggrepel's " <>
+          "text and label geoms, for Giggly.",
+      docs: "https://hexdocs.pm/gig_repel"
+    },
+    %{
       id: "gig_typst",
       description:
         "Typst text and maths as labels: titles, axes, legends, annotations and facet strips, " <>
