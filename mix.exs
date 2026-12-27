@@ -75,7 +75,9 @@ defmodule Giggleton.MixProject do
       # Labels that push apart, after R's ggrepel.
       {:gig_repel, "~> 0.1.1"},
       # Hand-drawn layers and themes, after R's ggsketch.
-      {:gig_sketch, "~> 0.1.0"}
+      {:gig_sketch, "~> 0.1.0"},
+      # Beeswarm and quasirandom point layers, after R's ggbeeswarm.
+      {:gig_beeswarm, "~> 0.1.0"}
     ]
   end
 
