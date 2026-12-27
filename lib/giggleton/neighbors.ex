@@ -28,6 +28,13 @@ defmodule Giggleton.Neighbors do
       docs: "https://hexdocs.pm/gig_sketch"
     },
     %{
+      id: "gig_beeswarm",
+      description:
+        "Points set side by side where they would land on one another, so every value shows and " <>
+          "the swarm shows the group's shape. ggbeeswarm's geoms, for Giggly.",
+      docs: "https://hexdocs.pm/gig_beeswarm"
+    },
+    %{
       id: "gig_typst",
       description:
         "Typst text and maths as labels: titles, axes, legends, annotations and facet strips, " <>
